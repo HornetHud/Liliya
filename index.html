@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЛИЛИЯ — демонстрационный сайт стоматологии</title>
+  <meta name="description" content="«ЛИЛИЯ.» — демонстрационный проект вымышленной стоматологии в Новосибирске. Услуги, специалисты, примеры цен и форма записи без отправки данных.">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/manrope.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/onest.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<div id="lilia">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="lily" viewBox="0 0 56 52">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M28 42C16 29 21 15 28 4C35 15 40 29 28 42ZM28 42C15 41 6 29 3 12C18 16 26 28 28 42C30 28 38 16 53 12C50 29 41 41 28 42Z"/>
+      <path d="M6 38Q28 57 50 38"/>
+    </g>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</svg>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Лилия, в начало"><svg aria-hidden="true"><use href="#lily"/></svg>ЛИЛИЯ.</a>
+    <nav id="menu" aria-label="Основное меню">
+      <a href="#about">О клинике</a><a href="#services">Услуги</a><a href="#doctors">Врачи</a><a href="#prices">Цены</a><a href="#contacts">Контакты</a>
+    </nav>
+    <button class="btn small" data-book>Записаться <svg class="arrow ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button class="toggle" aria-expanded="false" aria-label="Открыть меню" aria-controls="menu"><span></span></button>
+  </div>
+</header>
+<main id="home">
+  <section class="hero" aria-labelledby="headline">
+    <div class="intro">
+      <p class="label">Современная стоматология <span>·</span> Новосибирск</p>
+      <h1 id="headline">Улыбка, с&nbsp;которой<br> начинается<br> <span>уверенность<svg viewBox="0 0 440 27" aria-hidden="true" preserveAspectRatio="none"><path d="M2 3 Q204 45 438 2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="3"/></svg></span></h1>
+      <p class="lead">Внимательное отношение, понятный план лечения и&nbsp;комфорт на&nbsp;каждом этапе. Стоматология, в&nbsp;которую хочется возвращаться.</p>
+      <div class="actions">
+        <button class="btn" data-book>Записаться на консультацию <svg class="arrow ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <a class="more" href="#services">Посмотреть услуги <svg class="arrow down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="gallery" role="region" aria-label="Фотографии клиники" aria-roledescription="Карусель">
+      <figure class="current"><img fetchpriority="high" src="assets/smile.webp" alt="Девушка улыбается в солнечном свете"><figcaption>Забота начинается<br>с первого знакомства</figcaption></figure>
+      <figure aria-hidden="true"><img loading="lazy" src="assets/room.webp" alt="Светлый кабинет с креслом шалфейного цвета"><figcaption>Комфорт на каждом<br>этапе лечения</figcaption></figure>
+      <figure aria-hidden="true"><img loading="lazy" src="assets/clinic.webp" alt="Стойка администратора у окна"><figcaption>Место, куда хочется<br>возвращаться</figcaption></figure>
+      <div class="controls">
+        <button class="circle prev" aria-label="Предыдущая фотография"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="circle next" aria-label="Следующая фотография"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class="wrap split pad reveal" id="about">
+    <img class="interior" src="assets/clinic.webp" alt="Светлая приёмная с отделкой из камня и дерева" loading="lazy">
+    <div>
+      <p class="label">О клинике</p>
+      <h2>Стоматология<br>с человеческим лицом</h2>
+      <p>Мы верим, что посещение стоматолога должно начинаться с&nbsp;доверия. Поэтому уделяем внимание вашему комфорту, подробно объясняем каждый этап и&nbsp;вместе выбираем подходящий план лечения.</p>
+      <ul class="benefits">
+        <li><b>Понятный план лечения</b> — обсуждаем этапы и&nbsp;стоимость заранее.</li>
+        <li><b>Внимательное отношение</b> — учитываем индивидуальные пожелания.</li>
+        <li><b>Современный подход</b> — создаём комфортную атмосферу для каждого пациента.</li>
+      </ul>
+      <p class="note">«ЛИЛИЯ.» — вымышленная клиника. Сайт создан для демонстрации дизайна.</p>
+    </div>
+  </section>
+  <section id="services" class="tint pad">
+    <div class="wrap">
+      <div class="reveal"><p class="label">Услуги</p><h2>Забота о вашей улыбке</h2></div>
+      <div class="grid services">
+        <button class="service reveal" data-info="На приёме стоматолог уточнит, что вас беспокоит, осмотрит зубы и обсудит, нужна ли дополнительная диагностика. Если потребуется лечение, вы сможете заранее обсудить его этапы и стоимость.">
+          <img src="assets/service0.webp" loading="lazy" alt="Стоматологическое зеркало"><strong>Терапия</strong><span>Диагностика и лечение зубов.</span>
+        </button>
+        <button class="service reveal" data-info="Специалист оценит состояние зубов и дёсен, объяснит, как проходит профессиональная чистка, и подскажет, как подобрать средства для ежедневного ухода.">
+          <img src="assets/service1.webp" loading="lazy" alt="Две зубные щётки"><strong>Профессиональная гигиена</strong><span>Уход за полостью рта.</span>
+        </button>
+        <button class="service reveal" data-info="Ортодонт изучит положение зубов и особенности прикуса. На консультации можно задать вопросы о брекетах и элайнерах, обсудить возможные варианты и дальнейшую диагностику.">
+          <img src="assets/service2.webp" loading="lazy" alt="Прозрачный элайнер"><strong>Ортодонтия</strong><span>Консультации по исправлению прикуса.</span>
+        </button>
+        <button class="service reveal" data-info="На консультации врач расскажет о способах восстановления отсутствующих зубов, необходимых обследованиях, возможных ограничениях и этапах имплантации.">
+          <img src="assets/service3.webp" loading="lazy" alt="Модель имплантата с коронкой"><strong>Имплантация</strong><span>Консультации по восстановлению зубов.</span>
+        </button>
+        <button class="service reveal" data-info="Обсудите с врачом, что хотелось бы изменить в цвете или форме зубов. Врач объяснит возможности и ограничения разных методов с учётом состояния зубов.">
+          <img src="assets/service4.webp" loading="lazy" alt="Естественная улыбка крупным планом"><strong>Эстетическая стоматология</strong><span>Индивидуальный подход к эстетике улыбки.</span>
+        </button>
+        <button class="service reveal" data-info="Врач познакомит ребёнка с кабинетом и инструментами, расскажет об осмотре простыми словами и ответит на вопросы родителей о домашнем уходе.">
+          <img src="assets/service5.webp" loading="lazy" alt="Вязаный медвежонок в кресле стоматолога"><strong>Детская стоматология</strong><span>Внимательное знакомство ребёнка со&nbsp;стоматологией.</span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <section class="wrap pad" id="doctors">
+    <div class="reveal"><p class="label">Врачи</p><h2>Люди, которым можно доверять</h2></div>
+    <div class="grid">
+      <article class="reveal"><img loading="lazy" src="assets/doctor0.webp" alt="Демонстрационный портрет Анны Морозовой"><h3>Анна Морозова</h3><p>Стоматолог-терапевт</p></article>
+      <article class="reveal"><img loading="lazy" src="assets/doctor1.webp" alt="Демонстрационный портрет Максима Власова"><h3>Максим Власов</h3><p>Стоматолог-ортопед</p></article>
+      <article class="reveal"><img loading="lazy" src="assets/doctor2.webp" alt="Демонстрационный портрет Елены Соколовой"><h3>Елена Соколова</h3><p>Стоматолог-ортодонт</p></article>
+    </div>
+    <p class="note">Все специалисты вымышлены. Портреты созданы для демонстрации дизайна.</p>
+  </section>
+  <section class="visit pad">
+    <div class="wrap reveal">
+      <p class="label">Первый визит</p><h2>Всё начинается с разговора</h2>
+      <ol>
+        <li>Знакомство и обсуждение пожеланий.</li>
+        <li>Осмотр и необходимая диагностика.</li>
+        <li>Обсуждение индивидуального плана.</li>
+        <li>Согласование дальнейших шагов.</li>
+      </ol>
+    </div>
+  </section>
+  <section class="wrap pad split rows reveal" id="prices">
+    <div><p class="label">Цены</p><h2>Стоимость без&nbsp;неожиданностей</h2></div>
+    <div>
+      <dl>
+        <div><dt>Первичная консультация</dt><dd>1 500 ₽</dd></div>
+        <div><dt>Профессиональная гигиена</dt><dd>от 4 500 ₽</dd></div>
+        <div><dt>Лечение кариеса</dt><dd>от 5 000 ₽</dd></div>
+        <div><dt>Консультация ортодонта</dt><dd>2 000 ₽</dd></div>
+      </dl>
+      <p class="note">Цены приведены для демонстрации интерфейса. Фактическая стоимость определяется после консультации.</p>
+    </div>
+  </section>
+  <section class="wrap pad split rows reveal" id="faq">
+    <div><p class="label">Частые вопросы</p><h2>Ответы на ваши вопросы</h2></div>
+    <div class="questions">
+      <h3><button aria-controls="a1" aria-expanded="false">Как записаться?</button></h3>
+      <div id="a1" inert><p>Выберите интересующую услугу и заполните форму записи.</p></div>
+      <h3><button aria-controls="a2" aria-expanded="false">Можно ли узнать стоимость заранее?</button></h3>
+      <div id="a2" inert><p>Предварительную стоимость можно обсудить на консультации.</p></div>
+      <h3><button aria-controls="a3" aria-expanded="false">Что взять на первый приём?</button></h3>
+      <div id="a3" inert><p>Уточните список необходимых документов у администратора клиники.</p></div>
+    </div>
+  </section>
+  <section id="contacts" class="pad">
+    <div class="wrap split rows reveal">
+      <div>
+        <p class="label">Запись на консультацию</p>
+        <h2>Сделайте первый шаг к&nbsp;своей улыбке</h2>
+        <p>Выберите удобное для вас время знакомства с&nbsp;клиникой.</p>
+      </div>
+      <form autocomplete="off">
+        <label>Имя<input required placeholder="Ваше имя" maxlength="60" autocomplete="off"></label>
+        <label>Телефон<input type="tel" required placeholder="+7 (___) ___-__-__" maxlength="24" autocomplete="off"></label>
+        <label>Услуга<select required><option value="" selected disabled>Выберите услугу</option><option>Первичная консультация</option></select></label>
+        <button class="btn" type="submit">Записаться на консультацию <svg class="arrow ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <p class="note">Демоформа. Используйте вымышленные данные. Они не сохраняются и не передаются.</p>
+        <output role="status"></output>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="bar">
+    <a class="brand" href="#home" aria-label="Лилия, в начало"><svg aria-hidden="true"><use href="#lily"/></svg>ЛИЛИЯ.</a>
+    <nav aria-label="Меню в подвале"><a href="#about">О клинике</a><a href="#services">Услуги</a><a href="#doctors">Врачи</a><a href="#prices">Цены</a><a href="#contacts">Контакты</a></nav>
+    <a class="circle back" href="#home" aria-label="Наверх"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="fine"><span>Новосибирск</span><span>Демонстрационный проект веб-дизайна</span></div>
+</footer>
+<dialog aria-labelledby="modal-heading">
+  <div class="panel">
+    <button class="circle close" aria-label="Закрыть"></button>
+    <h2 id="modal-heading"></h2>
+    <div class="details"><p></p><button class="btn">Записаться <svg class="arrow ne" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+  </div>
+</dialog>
+</div>
+</body>
+</html>
