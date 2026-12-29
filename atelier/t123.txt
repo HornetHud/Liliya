@@ -1,0 +1,288 @@
+<style>
+@font-face{font-family:Manrope;src:url(https://hornethud.github.io/Liliya/atelier/media/manrope.woff);font-weight:600;font-display:swap}
+@font-face{font-family:Onest;src:url(https://hornethud.github.io/Liliya/atelier/media/onest.woff);font-display:swap}
+#lilia *{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#153f38;--milk:#f7f6f2;--sage:#b7cbbe;--line:#153f3836;--h:clamp(78px,6.8vw,108px);scroll-padding-top:var(--h);scroll-behavior:smooth}
+#lilia{background:var(--milk);color:#202d29;font:clamp(1rem,1.22vw,1.22rem)/1.52 Onest,Arial,sans-serif}
+#lilia a,#lilia button,#lilia input,#lilia select{font:inherit;color:inherit;text-decoration:none;background:none;border:0}
+#lilia a,#lilia button,#lilia select{cursor:pointer}
+#lilia a:hover{opacity:.74}
+#lilia button{transition:background .25s,color .25s}
+#lilia img{display:block;width:100%;object-fit:cover}
+#lilia .wrap{width:min(89%,1480px);margin:auto}
+#lilia header{position:fixed;top:0;left:0;width:100%;background:var(--milk);z-index:990;border-bottom:1px solid var(--line)}
+#lilia .bar,#lilia nav,#lilia .actions,#lilia figcaption,#lilia .tag,#lilia dl div,#lilia .questions button{display:flex;align-items:center}
+#lilia .bar{height:var(--h);justify-content:space-between;color:var(--g)}
+#lilia .logo{font:600 clamp(26px,2.2vw,38px)/1 Manrope,Arial;letter-spacing:.035em;display:block}
+#lilia .logo svg{display:block;width:91%;margin:1px 0 0 2%}
+#lilia nav{gap:clamp(24px,3vw,54px);font-size:clamp(.94rem,1.15vw,1.2rem)}
+#lilia .btn{background:var(--g);color:white;border-radius:60px;padding:1.13em 1.8em;font-size:clamp(.94rem,1.12vw,1.2rem);line-height:1.3}
+#lilia .btn:hover{background:#306056}
+#lilia .bar .btn{padding:.91em 1.95em}
+#lilia #toggle{display:none}
+#lilia .hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding-top:clamp(26px,2.6vw,48px)}
+#lilia .tag{font-size:clamp(.82rem,1.05vw,1.12rem);color:#425e54;gap:14px}
+#lilia .tag:before{content:'';width:42px;height:1px;background:#769583}
+#lilia h1,#lilia h2,#lilia h3,#lilia .card strong{font-family:Manrope,Arial,sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.05em;color:var(--g)}
+#lilia h1{font-size:min(5.15vw,86px);margin:.46em 0 .65em;line-height:1.065}
+#lilia h1 span{position:relative}
+#lilia h1 svg{position:absolute;width:102%;left:0;bottom:-.2em}
+#lilia .lead{max-width:min(35vw,565px);color:#495550;font-size:clamp(1rem,1.32vw,1.35rem)}
+#lilia .actions{gap:2.2vw;margin-top:2.8vw;color:var(--g);font-size:clamp(.95rem,1.1vw,1.18rem)}
+#lilia .actions a{border-bottom:1px solid;padding-block:4px}
+#lilia figure{position:relative}
+#lilia figure img{aspect-ratio:.96;border-radius:4px}
+#lilia figcaption{position:absolute;inset:auto 0 0;gap:16px;padding:15% 6% 6%;background:linear-gradient(transparent,#14231c70);color:white;line-height:1.35;font-size:clamp(.9rem,1.12vw,1.2rem);border-radius:4px}
+#lilia figcaption svg{width:3.1em}
+#lilia .pad{padding-block:clamp(74px,8vw,144px)}
+#lilia .split{display:grid;grid-template-columns:43% 49%;justify-content:space-between}
+#lilia #about{align-items:center}
+#lilia #about img{height:100%;min-height:450px;max-height:660px;border-radius:4px}
+#lilia h2{font-size:clamp(36px,3.8vw,66px);margin:.48em 0 .65em;text-wrap:balance}
+#lilia ul{list-style:none;margin-top:32px}
+#lilia ul li{padding:16px 0;border-top:1px solid var(--line)}
+#lilia b{color:var(--g);font:600 1em Manrope}
+#lilia .tone{background:#e5ece5}
+#lilia .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+#lilia .card{padding:clamp(22px,2.4vw,48px);background:var(--milk);text-align:left;display:flex;align-items:start;flex-direction:column;position:relative;border-radius:4px}
+#lilia .card:hover{background:#fff}
+#lilia .card svg{width:80px;margin-bottom:40px;transition:transform .5s}
+#lilia .card:hover svg{transform:rotate(22deg)}
+#lilia .card strong,#lilia h3{font-size:clamp(23px,1.85vw,34px);line-height:1.17;margin-bottom:10px;letter-spacing:-.03em}
+#lilia .card:after,#lilia .questions button:after{content:'+';font:300 28px Arial;color:var(--g)}
+#lilia .card:after{position:absolute;right:9%;top:10%}
+#lilia article img{aspect-ratio:4/5;object-position:50% 30%;border-radius:4px;margin-bottom:23px}
+#lilia small{display:block;font-size:.88rem;margin-top:24px;color:#52635d}
+#lilia ol{display:grid;grid-template-columns:repeat(4,1fr);counter-reset:visit;list-style:none;margin-top:54px}
+#lilia ol li{counter-increment:visit;padding-right:18%;position:relative}
+#lilia ol li:before{content:counter(visit,decimal-leading-zero);display:block;font:600 3rem Manrope;letter-spacing:-.05em;border-bottom:1px solid #799889;margin:0 -22% 24px 0;padding-bottom:24px;color:var(--g)}
+#lilia ol li:after{content:'';position:absolute;left:0;top:calc(3.9rem + 22px);width:9px;height:9px;border-radius:50%;background:var(--g)}
+#lilia dl div,#lilia .questions button{justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:24px 0;font-size:1.1em;text-align:left;width:100%}
+#lilia dd{white-space:nowrap;color:var(--g);font-weight:bold}
+#lilia #faq,#lilia dl,#lilia .questions{border-bottom:1px solid var(--line)}
+#lilia #faq{border-top:1px solid var(--line);align-items:start}
+#lilia .questions div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}
+#lilia .questions p{overflow:hidden;color:#495550}
+#lilia .questions p:after{content:'';display:block;height:24px}
+#lilia .questions button[aria-expanded=true]+div{grid-template-rows:1fr}
+#lilia .questions button[aria-expanded=true]:after{transform:rotate(45deg)}
+#lilia #contacts{background:var(--g);color:var(--milk)}
+#lilia #contacts h2,#lilia #contacts .tag,#lilia #contacts small{color:inherit}
+#lilia #contacts .btn{color:var(--g);background:var(--milk)}
+#lilia #contacts .btn:hover{background:var(--sage)}
+#lilia label{display:block;font-size:.9rem;margin-bottom:18px}
+#lilia input,#lilia select{display:block;width:100%;border-bottom:1px solid currentColor;padding:12px 0;border-radius:0;font-size:1.1rem}
+#lilia select{appearance:none;background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 21px center/6px 6px no-repeat,linear-gradient(135deg,currentColor 50%,transparent 50%) right 15px center/6px 6px no-repeat;padding-right:34px}
+#lilia option{color:var(--g);background:white}
+#lilia input::placeholder{color:inherit;opacity:.72}
+#lilia form button,#lilia #info button{margin-top:24px}
+#lilia [role=status]:not(:empty){margin-top:18px}
+#lilia footer{padding-block:36px 62px}
+#lilia footer small{margin-top:8px}
+#lilia dialog{background:var(--milk);color:var(--g);margin:auto;width:min(540px,94%);max-height:92dvh;border:0;padding:48px;border-radius:6px}
+#lilia dialog::backdrop{background:#0c2821a1}
+#lilia dialog h2{font-size:2.25rem}
+#lilia .close{position:absolute;top:8px;right:20px;font-size:2rem}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:1100px){
+#lilia .wrap{width:92%}
+#lilia .hero{grid-template-columns:53% 47%}
+#lilia h1{font-size:5.38vw}
+#lilia .lead{max-width:94%}
+#lilia .actions{gap:18px}
+#lilia .btn{padding-inline:1.3em}
+#lilia figure img{aspect-ratio:.88}
+#lilia .split{grid-template-columns:42% 53%}
+#lilia .grid{gap:15px}
+}
+@media(max-width:950px){
+#lilia .actions{align-items:start;flex-direction:column;gap:12px}
+#lilia .hero figure img{height:490px}
+#lilia .hero .tag:before{display:none}
+#lilia .split{grid-template-columns:36% 59%}
+#lilia #about h2{font-size:32px}
+#lilia #cards{grid-template-columns:1fr 1fr}
+#lilia nav{gap:16px}
+#lilia .bar .btn{padding-inline:18px}
+#lilia .logo{font-size:23px}
+#lilia ol li{padding-right:10%}
+#lilia ol li:before{margin-right:-11%} 
+}
+@media(max-width:740px){
+:root{--h:68px}
+#lilia .wrap{width:89%}
+#lilia header nav{position:absolute;top:100%;left:0;background:var(--milk);width:100%;display:none;padding:26px 5.5% 38px;align-items:start;font-size:20px;border-bottom:1px solid var(--line)}
+#lilia header nav.open,#lilia #toggle{display:flex;flex-direction:column}
+#lilia #toggle{width:44px;height:44px;gap:7px;align-items:end;justify-content:center}
+#lilia #toggle i{width:28px;height:1.5px;background:var(--g)}
+#lilia #toggle[aria-expanded=true] i:first-child{transform:translateY(4.25px) rotate(45deg)}
+#lilia #toggle[aria-expanded=true] i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+#lilia header .btn{margin-left:auto;margin-right:12px;font-size:14px}
+#lilia .hero,#lilia .split,#lilia .grid,#lilia #cards,#lilia ol{grid-template-columns:100%}
+#lilia .hero{padding-top:32px;gap:32px}
+#lilia .tag{gap:8px;font-size:13px}
+#lilia .tag:before{width:24px}
+#lilia h1{font-size:10vw;margin:.6em 0 .86em}
+#lilia .lead{max-width:100%}
+#lilia .actions{margin-top:24px;align-items:center}
+#lilia .actions .btn,#lilia form .btn,#lilia #info button{width:100%}
+#lilia .hero figure img{height:auto;aspect-ratio:.98}
+#lilia .pad{padding-block:62px}
+#lilia .split{gap:22px}
+#lilia #about img{min-height:0;aspect-ratio:1.2;order:2}
+#lilia h2,#lilia #about h2{font-size:8.6vw}
+#lilia h3{font-size:25px}
+#lilia .grid{margin-top:28px;gap:32px}
+#lilia #cards{gap:10px}
+#lilia .card svg{width:58px;margin-bottom:22px}
+#lilia ol{gap:0;margin-top:32px}
+#lilia ol li{padding:0 0 30px 24px;border-left:1px solid #799889}
+#lilia ol li:before{border:none;margin:0;padding-bottom:6px;font-size:2.1rem}
+#lilia ol li:after{top:18px;left:-5px}
+#lilia ol li:last-child{padding-bottom:0}
+#lilia dl div,#lilia .questions button{font-size:1rem;padding-block:18px}
+#lilia footer .bar{flex-direction:column;align-items:start;height:auto;gap:30px}
+#lilia footer nav{flex-wrap:wrap;margin-bottom:32px}
+#lilia dialog{padding:34px 22px}
+#lilia dialog h2{font-size:1.8rem}
+}
+@media(prefers-reduced-motion:no-preference){
+#lilia .waiting{opacity:0;transform:translateY(18px)}
+#lilia .appear{transition:opacity .5s,transform .5s}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}
+#lilia *{transition:none!important}}
+
+#lilia{padding-top:var(--h);text-align:left}
+#lilia a{color:inherit!important}
+#lilia .actions a{border-bottom:1px solid currentColor}
+#lilia header,#lilia footer,#lilia main,#lilia section{display:block}
+#lilia .hero,#lilia section.split{display:grid}
+#lilia ul,#lilia ol{padding:0!important}
+#lilia button{box-shadow:none}
+#lilia dialog{overscroll-behavior:contain}
+#lilia h1,#lilia h2,#lilia h3{font-weight:600}
+#lilia img{max-width:100%}
+#lilia [hidden]{display:none!important}
+</style>
+<div id="lilia">
+<header><div class="wrap bar">
+<a class="logo" href="#home">ЛИЛИЯ.<svg viewBox="0 0 120 14" aria-hidden="true"><path d="M1 1Q54 22 116 1Q55 27 1 1" fill="currentColor"/></svg></a>
+<nav id="menu" aria-label="Основное меню"><a href="#about">О клинике</a><a href="#services">Услуги</a><a href="#team">Врачи</a><a href="#prices">Цены</a><a href="#contacts">Контакты</a></nav>
+<button class="btn book">Записаться</button><button id="toggle" aria-expanded="false" aria-label="Меню" aria-controls="menu"><i></i><i></i></button>
+</div></header>
+<main id="home">
+<section class="hero wrap">
+<div class="intro">
+<p class="tag">Современная стоматология · Новосибирск</p>
+<h1>Улыбка, с которой<br> начинается<br> <span>уверенность<svg viewBox="0 0 440 26" aria-hidden="true"><path fill="#a2bfac" d="M1 3C113 26 281 24 439 0C348 25 131 40 1 6Z"/></svg></span></h1>
+<p class="lead">Внимательное отношение, понятный план лечения и комфорт на каждом этапе. Стоматология, в которую хочется возвращаться.</p>
+<div class="actions"><button class="btn book">Записаться на консультацию</button><a href="#services">Посмотреть услуги</a></div>
+</div>
+<figure><img src="https://hornethud.github.io/Liliya/atelier/media/smile.webp" alt="Улыбающаяся девушка в мягком дневном свете" fetchpriority="high">
+<figcaption><svg viewBox="0 0 66 64" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M33 53Q13 33 33 3Q53 33 33 53ZM33 53Q8 49 6 15Q29 23 33 53Q37 23 60 15Q58 49 33 53ZM33 53Q12 60 1 33Q17 33 33 53Q49 33 65 33Q54 60 33 53ZM33 53V63"/></svg>Забота начинается<br>с первого знакомства</figcaption></figure>
+</section>
+<section class="wrap split pad" id="about">
+<img loading="lazy" src="https://hornethud.github.io/Liliya/atelier/media/clinic.webp" alt="Светлая зона ожидания с каменной стойкой и оливковым деревом">
+<div><p class="tag">О клинике</p><h2>Стоматология<br>с человеческим лицом</h2>
+<p>Мы верим, что посещение стоматолога должно начинаться с доверия. Поэтому уделяем внимание вашему комфорту, подробно объясняем каждый этап и вместе выбираем подходящий план лечения.</p>
+<ul><li><b>Понятный план лечения</b> — обсуждаем этапы и стоимость заранее.</li><li><b>Внимательное отношение</b> — учитываем индивидуальные пожелания.</li><li><b>Современный подход</b> — создаём комфортную атмосферу для каждого пациента.</li></ul></div></section>
+<section id="services" class="tone"><div class="wrap pad"><p class="tag">Услуги</p><h2>Забота о вашей улыбке</h2><div class="grid" id="cards"></div></div></section>
+<section id="team" class="wrap pad"><p class="tag">Врачи</p><h2>Люди, которым можно доверять</h2>
+<div class="grid">
+<article><img loading="lazy" src="https://hornethud.github.io/Liliya/atelier/media/anna.webp" alt="Портрет Анны Морозовой"><h3>Анна Морозова</h3>Стоматолог-терапевт</article>
+<article><img loading="lazy" src="https://hornethud.github.io/Liliya/atelier/media/max.webp" alt="Портрет Максима Власова"><h3>Максим Власов</h3>Стоматолог-ортопед</article>
+<article><img loading="lazy" src="https://hornethud.github.io/Liliya/atelier/media/elena.webp" alt="Портрет Елены Соколовой"><h3>Елена Соколова</h3>Стоматолог-ортодонт</article>
+</div><small>Все специалисты вымышлены. Портреты созданы для демонстрации дизайна.</small></section>
+<section class="tone"><div class="wrap pad"><p class="tag">Первый визит</p><h2>Всё начинается с разговора</h2>
+<ol><li>Знакомство и обсуждение пожеланий</li><li>Осмотр и необходимая диагностика</li><li>Обсуждение индивидуального плана</li><li>Согласование дальнейших шагов</li></ol></div></section>
+<section class="wrap split pad" id="prices"><div><p class="tag">Цены</p><h2>Стоимость без неожиданностей</h2></div>
+<div><dl><div><dt>Первичная консультация</dt><dd>1 500 ₽</dd></div><div><dt>Профессиональная гигиена</dt><dd>от 4 500 ₽</dd></div><div><dt>Лечение кариеса</dt><dd>от 5 000 ₽</dd></div><div><dt>Консультация ортодонта</dt><dd>2 000 ₽</dd></div></dl>
+<small>Цены приведены для демонстрации интерфейса. Фактическая стоимость определяется после консультации.</small></div></section>
+<section class="wrap split pad" id="faq"><div><p class="tag">Частые вопросы</p><h2>Ответы на ваши вопросы</h2></div>
+<div class="questions">
+<button>Как записаться?</button><div><p>Выберите интересующую услугу и заполните форму записи.</p></div>
+<button>Можно ли узнать стоимость заранее?</button><div><p>Предварительную стоимость можно обсудить на консультации.</p></div>
+<button>Что взять на первый приём?</button><div><p>Уточните список необходимых документов у администратора клиники.</p></div>
+</div></section>
+<section id="contacts"><div class="wrap split pad"><div><p class="tag">Запись на консультацию</p><h2>Сделайте первый шаг к своей улыбке</h2><p>Выберите удобное для вас время знакомства с клиникой.</p></div>
+<form autocomplete="off" onsubmit="return false"><label>Имя<input placeholder="Ваше имя" required maxlength="60" pattern=".*[А-Яа-яЁёA-Za-z].*" title="Введите имя буквами"></label>
+<label>Телефон<input type="tel" placeholder="+7 (000) 000-00-00" maxlength="24" required></label>
+<label>Услуга<select required><option value="">Выберите услугу</option><option>Первичная консультация</option></select></label>
+<small>Демо-форма. Используйте вымышленные данные. Они не сохраняются и не передаются.</small>
+<button class="btn">Записаться на консультацию</button><p role="status"></p></form></div></section>
+</main>
+<footer class="wrap"><div class="bar"></div><p>Новосибирск</p><small>Демонстрационный проект веб-дизайна. Название и клиника вымышлены.</small></footer>
+<dialog aria-labelledby="modalTitle"><button class="close" aria-label="Закрыть">×</button><h2 id="modalTitle"></h2><div id="info"><p></p><button class="btn">Записаться на консультацию</button></div></dialog>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('lilia')
+if(!root||root.dataset.ready)return
+root.dataset.ready='true'
+const icon=document.createElement('link')
+icon.rel='icon'
+icon.type='image/svg+xml'
+icon.href="https://hornethud.github.io/Liliya/atelier/media/favicon.svg"
+document.head.append(icon)
+root.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]')
+ if(a){e.preventDefault();e.stopPropagation();menu(false);root.querySelector(a.hash)?.scrollIntoView()}
+})
+
+const $=s=>root.querySelector(s),all=s=>root.querySelectorAll(s)
+const services=[
+['Терапия','Диагностика и лечение зубов','На встрече можно обсудить, что вас беспокоит, задать вопросы о диагностике и вместе с врачом рассмотреть варианты лечения.'],
+['Профессиональная гигиена','Уход за полостью рта','Специалист расскажет, как проходит профессиональная гигиена, и ответит на вопросы о ежедневном уходе за зубами.'],
+['Ортодонтия','Консультации по исправлению прикуса','На приёме можно обсудить особенности прикуса, возможные способы коррекции и дальнейшую диагностику.'],
+['Имплантация','Консультации по восстановлению зубов','Врач выслушает ваши пожелания, расскажет о вариантах восстановления зубов и объяснит, какие обследования могут понадобиться.'],
+['Эстетическая стоматология','Индивидуальный подход к эстетике улыбки','Обсудите с врачом форму и оттенок зубов, свои ожидания и возможные ограничения процедур.'],
+['Детская стоматология','Внимательное знакомство ребёнка со стоматологией','Первую встречу можно посвятить знакомству с кабинетом и врачом. Родители смогут задать вопросы об уходе за детскими зубами.']]
+const nav=$('nav'),toggle=$('#toggle'),modal=$('dialog'),info=$('#info'),form=$('form')
+const foot=nav.cloneNode(true)
+foot.removeAttribute('id');foot.setAttribute('aria-label','Меню в подвале')
+$('footer .bar').append($('.logo').cloneNode(true),foot)
+function menu(open){toggle.setAttribute('aria-expanded',open);nav.classList.toggle('open',open)}
+toggle.onclick=()=>menu(!nav.classList.contains('open'))
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);toggle.focus()}})
+document.addEventListener('click',e=>{if(!toggle.contains(e.target))menu(false)})
+document.addEventListener('focusin',e=>{if(!e.target.closest('header'))menu(false)})
+services.forEach(([name,desc,detail],i)=>{
+ form.querySelector('select').add(new Option(name,name))
+ const card=document.createElement('button'),n=[8,18,6,12,10,5][i]
+ card.className='card'
+ card.innerHTML='<svg aria-hidden="true" viewBox="-50 -50 100 100" fill="none" stroke="#4e7869">'+Array.from({length:n},(_,k)=>'<ellipse rx="'+[13,16,19,10,22,17][i]+'" ry="'+[23,27,24,32,25,24][i]+'" cy="'+[22,18,21,13,20,20][i]+'" transform="rotate('+360*k/n+')"/>').join('')+'</svg><strong>'+name+'</strong>'+desc
+ card.onclick=()=>{
+ $('#modalTitle').textContent=name;$('#info p').textContent=detail;info.hidden=false;modal.querySelector('form').hidden=true
+ $('#info button').onclick=()=>book(name);modal.showModal()
+ }
+ $('#cards').append(card)
+})
+const copy=form.cloneNode(true);modal.append(copy)
+function book(service=''){
+ $('#modalTitle').textContent='Запись на консультацию';info.hidden=true;copy.hidden=false;copy.reset();copy.querySelector('select').value=service;copy.querySelector('[role=status]').textContent=''
+ if(!modal.open)modal.showModal()
+ copy.querySelector('input').focus()
+}
+all('.book').forEach(b=>b.onclick=()=>book())
+$('.close').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal&&!modal.matches(':hover'))modal.close()}
+modal.onclose=()=>copy.reset()
+all('form').forEach(f=>{
+ const tel=f.querySelector('[type=tel]'),status=f.querySelector('[role=status]')
+ f.oninput=()=>{status.textContent='';tel.setCustomValidity('')}
+ f.onsubmit=e=>{
+ e.preventDefault()
+ if(!/^[+0-9() -]+$/.test(tel.value)||!/^([78])?[0-9]{10}$/.test(tel.value.replace(/\D/g,''))){tel.setCustomValidity('Укажите 10 цифр номера с кодом +7 или без него');tel.reportValidity();return}
+ f.reset();status.textContent='Демо: заявка не отправлена'
+ }
+})
+all('.questions button').forEach((b,i)=>{
+ const panel=b.nextElementSibling;panel.id='answer'+i;b.setAttribute('aria-controls',panel.id)
+ function expand(v){b.setAttribute('aria-expanded',v);panel.setAttribute('aria-hidden',!v)}
+ expand(false);b.onclick=()=>expand(b.getAttribute('aria-expanded')!=='true')
+})
+const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting){target.classList.add('appear');target.classList.remove('waiting');io.unobserve(target)}}))
+all('.pad').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('waiting');io.observe(el)}})
+})()
+
+</script>
