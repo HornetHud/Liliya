@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ЛИЛИЯ — проверка адаптивности</title>
+<style>body{background:#e5ece5;font:16px sans-serif;color:#153f38;margin:16px}iframe{transform-origin:top left;border:0}section{overflow:hidden;margin:15px 0 42px}</style>
+<h1>ЛИЛИЯ. Проверка адаптивности</h1>
+<script>
+for(const w of [1440,1024,768,390,360]){
+const label=document.createElement('p'),box=document.createElement('section'),f=document.createElement('iframe')
+label.textContent=w+' px'
+f.width=w;f.height=900;f.src='./index.html';box.append(f);document.body.append(label,box)
+function size(){const scale=Math.min(1,box.clientWidth/w);f.style.transform='scale('+scale+')';box.style.height=900*scale+'px'}
+size();window.addEventListener('resize',size)
+f.onload=async()=>{const doc=f.contentDocument;await doc.fonts.ready;label.textContent=w+' px · Ширина документа '+doc.documentElement.scrollWidth+' px · '+(doc.documentElement.scrollWidth>w?'Есть переполнение':'Без горизонтальной прокрутки')}
+}
+</script></html>
